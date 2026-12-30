@@ -15,13 +15,25 @@ jobs:
       - name: Checkout staging branch
         uses: actions/checkout@v4
 
+      - name: Normalize FTP server directory
+        id: ftp_dir
+        env:
+          RAW_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          DIR="${RAW_DIR:-/}"
+          case "$DIR" in
+            */) ;;
+            *) DIR="${DIR}/" ;;
+          esac
+          echo "server_dir=$DIR" >> "$GITHUB_OUTPUT"
+
       - name: Deploy files via FTP to Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          server-dir: ${{ steps.ftp_dir.outputs.server_dir }}
           dangerous-clean-slate: false
           exclude: |
             **/.git*
