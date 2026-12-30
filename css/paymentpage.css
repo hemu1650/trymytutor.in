@@ -1,0 +1,464 @@
+@charset "utf-8";
+/* CSS Document */
+
+body div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,details,embed,figure,figcaption,footer,header,hgroup,menu,nav,output,ruby,section,summary,time,mark,audio,video{ margin:0px; padding:0px;}
+.row{
+	margin:0px !important;
+	padding:0px !important;
+	}
+input[type=radio] {
+    -webkit-transform: scale(1.3, 1.3);
+    
+}
+	
+.main_row{
+	margin:0 auto;
+	max-width:1280px;
+	}	
+	
+header{
+	background:#ffffff;}	
+	
+.navbar-default .navbar-nav>li>a {
+  color: #000000;
+  font-family: 'Raleway', sans-serif;
+  font-size:16px;
+}
+
+.navbar-default .navbar-collapse, .navbar-default .navbar-form{
+	border-color:#ffffff !important;}
+
+
+.navbar-default .navbar-nav>li>a:hover {
+  color: #337ab7;
+}	
+
+.navbar-default {
+  background-image: none !important; 
+  background-image: none !important;
+   background-image: none !important;
+   background-image: none !important; 
+  filter: none !important;
+  filter: none !important;
+  background-repeat: no-repeat !important; 
+  border-radius: 0px !important; 
+   -webkit-box-shadow: none !important;
+   box-shadow: none !important;
+}
+.navbar-default {
+  background-color: #ffffff !important;
+   border-color: #ffffff !important; 
+}	
+
+.navbar-brand{
+	padding:0px;}
+	
+.navbar{
+	margin-bottom:12px;
+	}
+
+	
+.phone{
+	color:#131313;
+	font-size:22px;
+	font-family: 'Roboto', sans-serif;}
+	
+.img-responsive{
+	display:inline-block !important;}	
+	
+.phone_img {
+    float: left;
+    padding: 10px 0px 0px 37px;
+}
+
+
+.form_padd1{
+	padding:40px 0px 30px 0px;}
+
+.banner {
+    background: url(../images/banner-2.jpg) no-repeat;
+    background-size: 100%;
+    padding: 40px 0px;
+    text-align: center;
+    color: #ffffff;
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+
+.bg2{
+	background: url(../images/bgt.png) no-repeat;
+    background-size: 100%;
+    padding: 40px 0px;
+    text-align: center;
+    color: #ffffff;
+    background-attachment: fixed;
+    background-size: cover;}
+	
+.hiring{
+	font-family: 'Raleway', sans-serif;
+	text-align:center;
+	color:#545454;
+	font-size:20px;
+	font-weight:bold;
+	padding:10px 0px 20px 0px;}	
+	
+.goals{
+    font-family: 'Raleway', sans-serif;
+	text-align:center;
+	color:#545454;
+	font-size:16px;
+	padding:10px 10px 20px 10px;}	
+	
+.interest{
+	font-family: 'Raleway', sans-serif;
+	color:#ffffff;
+	font-size:30px;
+	text-align:center;
+	padding:30px 0px 30px 0px;}	
+	
+.achievement{
+	font-family: 'Roboto', sans-serif;
+	color:#545454;
+	font-size:18px;
+	text-align:center;
+	padding:30px 0px 20px 0px;}
+	
+.stop{
+	font-family: 'Roboto', sans-serif;
+	text-align:left;
+	color:#545454;
+	font-size:18px;
+	text-align:center;
+	padding:10px 0px 0px 0px;}		
+	
+.over{
+	font-family: 'Roboto', sans-serif;
+	text-align:left;
+	color:#545454;
+	font-size:14px;
+	text-align:center;
+	padding:10px 0px 30px 0px;}	
+	
+.bg_col1{
+	background:#ffffff;}		
+
+.banner_form {
+  
+    padding: 25px 25px;
+    background: rgba(53, 84, 105, 0.46);
+    border-radius: 10px;
+}
+
+.btn-success {
+    background-image: none !important;
+    background-image: none !important;
+    background-image: none !important;
+    background-image: none !important;
+    filter: none !important;
+    border-color: #337ab7;
+}
+
+.btn-success {
+    color: #fff;
+    background-color: #337ab7 !important;
+    border-color: #337ab7 !important;
+}
+
+
+.bg3{
+	background:#313233;}
+	
+.add{
+	font-family: 'Raleway', sans-serif;
+    font-size: 22px;
+    color: #007DBC;
+    font-weight: bold;
+    text-shadow: 0 0 1px #FFF, 0 0 1px #FFF;
+	padding:30px 0px 10px 0px;}
+	
+.provide{
+	font-family: 'Raleway', sans-serif;
+	text-align:left;
+	color:#ffffff;
+	font-size:14px;
+	font-weight:bold;
+	padding-bottom:20px;}
+	
+.provide1{
+	font-family: 'Raleway', sans-serif;
+	text-align:left;
+	color:#ffffff;
+	font-size:14px;
+	font-weight:bold;
+	padding:10px 100px 20px 0px;}	
+	
+.provide a{
+	color:#ffffff;}	
+	
+.provide a:hover{
+	color:#337ab7;}	
+	
+.img4{
+
+	margin-top:30px;}
+	
+	
+	
+.mail{
+	font-family: 'Roboto', sans-serif;
+	text-align:left;
+	color:#ffffff;
+	font-size:14px;
+	}
+	
+
+	
+/*form styles*/
+
+#msform {
+
+margin: 0px 0px 50px 0px;
+text-align: center;
+position: relative;
+}
+#msform fieldset {
+background: white;
+border: 0 none;
+padding: 16px 30px;
+box-sizing: border-box;
+width: 100%;
+/*stacking fieldsets above each other*/
+
+position:absolute;
+}
+/*Hide all except first fieldset*/
+#msform fieldset:not(:first-of-type) {
+display: none;
+}
+/*inputs*/
+#msform input, #msform textarea {
+padding: 15px;
+border: 1px solid #ccc;
+border-radius: 3px;
+margin-bottom: 10px;
+width: 100%;
+box-sizing: border-box;
+font-family: 'Raleway', sans-serif;
+color: #545454;
+font-size: 16px;
+}
+/*buttons*/
+#msform .action-button {
+width: 100px;
+background: #337ab7;
+font-weight: bold;
+color: white;
+border: 0 none;
+border-radius: 1px;
+cursor: pointer;
+padding: 10px 5px;
+margin: 10px 5px;
+font-family: 'Raleway', sans-serif;
+}
+#msform .action-button:hover, #msform .action-button:focus {
+box-shadow: 0 0 0 2px white, 0 0 0 3px #27AE60;
+}
+/*headings*/
+.fs-title {
+font-size: 18px;
+text-transform: uppercase;
+color: #2C3E50;
+margin-bottom: 10px;
+}
+.fs-subtitle {
+font-weight: normal;
+font-size: 20px;
+color: #545454;
+margin-bottom: 20px;
+font-family: 'Raleway', sans-serif;
+font-weight:bold;
+}
+
+.fs-subtitle2 {
+font-weight: normal;
+font-size: 16px;
+color: #545454;
+margin-bottom: 20px;
+font-family: 'Raleway', sans-serif;
+font-weight:bold;
+}
+
+.fs-subtitle1 {
+font-weight: normal;
+font-size: 20px;
+color: #545454;
+margin-bottom: 40px;
+font-family: 'Raleway', sans-serif;
+font-weight:bold;
+}
+
+.checkbox-inline, .radio-inline{
+	color:#545454 !important;
+	font-size:16px !important;
+	font-family: 'Raleway', sans-serif !important;
+    }
+	
+.form-control{
+	color:#545454 !important;
+	font-size:16px !important;
+	font-family: 'Raleway', sans-serif !important;}	
+	
+	
+#msform input[type="radio"] {
+    width: 16% !important;
+}	
+
+
+.footer_bg{
+
+    background: #1F1F1F;
+   }
+	
+	
+.copy{
+	text-align:center;
+	font-family: 'Roboto', sans-serif;
+	 padding: 20px 0px 20px;
+	 font-size:14px;
+	 color:#ffffff;}	
+	 
+	 
+ 
+
+
+
+@media (max-width: 1024px) {
+
+	
+#logo{
+	width:180px !important;}	
+	
+.phone_img {
+	padding:10px 0px 0px 0px !important;}
+	
+.nav > li > a {
+
+    padding: 10px 10px !important;
+
+}	
+
+#msform .action-button{
+	margin:21px 5px !important;}
+	
+.fs-subtitle2{
+	margin-bottom:48px !important;}	
+	
+}	
+	
+/* Portrait tablets and small desktops */
+@media (min-width: 768px) and (max-width: 991px) {
+
+
+
+.nav > li > a {
+
+    padding: 10px 6px !important;
+
+}
+
+.phone_img {
+	padding:5px 0px 0px 0px !important;}
+	
+#logo{
+	width:150px !important;}
+	
+.navbar-default .navbar-nav>li>a {
+  font-size:14px;
+}
+
+.box{
+	position:relative !important;
+	}	
+	
+#msform fieldset{
+	position:relative !important;}
+	
+				
+	
+
+}
+
+/* Landscape phones and smaller */
+
+@media (max-width: 603px) {
+
+	
+#logo{
+	width:180px !important;}	
+	
+.phone_img {
+	padding:10px 0px 0px 0px !important;}	
+	
+	
+.box{
+	position:relative !important;
+	}	
+	
+#msform fieldset{
+	position:relative !important;}	
+
+}
+	   		   		  	
+	
+
+/* Smartphones (portrait) ----------- */
+@media only screen and (max-width : 480px) {
+
+	
+	
+#logo{
+	width:180px !important;}
+	
+.phone_img {
+	padding:10px 0px 0px 0px !important;}	
+	
+	
+.box{
+	position:relative !important;
+	}	
+	
+#msform fieldset{
+	position:relative !important;}				
+	
+	
+}
+
+
+
+
+/* Smartphones (portrait) ----------- */
+@media only screen and (max-width : 320px) {
+
+	
+.navbar-toggle{
+	margin-right:0px !important;}
+	
+
+	
+#logo{
+	width:180px !important;}	
+	
+.phone_img {
+	padding:10px 0px 0px 0px !important;}
+	
+	
+.box{
+	position:relative !important;
+	margin: 140px 0px 0px 0px !important;}
+	
+	
+}
+	
+	
+
