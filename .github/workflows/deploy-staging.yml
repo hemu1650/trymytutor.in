@@ -1,0 +1,45 @@
+name: Deploy Staging Branch to trymytutor.in (Hostinger)
+
+on:
+  push:
+    branches:
+      - staging
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to Hostinger (trymytutor.in)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@v4
+
+      - name: Deploy files via FTP to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            trymytutorapp/**
+            mobileapp/config.local.php
+            application/logs/**
+            application/cache/**
+            software/admin/application/logs/**
+            software/admin/application/cache/**
+            software/admin/avatar/**
+            software/admin/avatarb/**
+            software/admin/avatarbkp/**
+            software/admin/address_proof/**
+            software/admin/uploads/**
+            avatar/**
+            uploads/**
+            *.zip
+            *.sql
