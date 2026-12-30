@@ -1,0 +1,45 @@
+# Large Archives and Backups (Exceeds GitHub 100MB limit)
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Database Dumps
+*.sql
+
+# CodeIgniter Logs & Cache
+application/logs/*.php
+application/logs/*.log
+application/cache/*
+!application/cache/index.html
+software/admin/application/logs/*.php
+software/admin/application/logs/*.log
+software/admin/application/logs/*.txt
+software/admin/application/cache/*
+!software/admin/application/cache/index.html
+
+# Local-only dev configs
+mobileapp/config.local.php
+
+# Flutter / Mobile App Build Artifacts (>100MB)
+trymytutorapp/build/
+trymytutorapp/.dart_tool/
+trymytutorapp/windows/flutter/ephemeral/
+*.apk
+*.aab
+*.dill
+*.pdb
+
+# Heavy User Uploads / Avatars (prevent bloating git repo)
+avatar/*
+!avatar/index.html
+software/admin/avatar/*
+software/admin/avatarbkp/*
+software/admin/address_proof/*
+
+# IDE and OS files
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store

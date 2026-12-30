@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TryMyTutor Mobile API - Interactive Test Bench</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8;
+            --primary: #f97316;
+            --primary-hover: #ea580c;
+            --secondary: #10b981;
+            --secondary-hover: #059669;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --danger: #ef4444;
+            --font-main: 'Inter', system-ui, sans-serif;
+            --font-heading: 'Poppins', sans-serif;
+            --font-code: 'Fira Code', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #020617;
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        header h1 span {
+            color: var(--primary);
+        }
+
+        header .badge {
+            background-color: var(--border-color);
+            color: var(--text-muted);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            flex: 1;
+            height: calc(100vh - 73px);
+            overflow: hidden;
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                height: auto;
+                overflow: auto;
+            }
+        }
+
+        .left-panel {
+            padding: 30px 40px;
+            overflow-y: auto;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .right-panel {
+            background-color: #020617;
+            padding: 30px 40px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel-title {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .setup-section {
+            background: linear-gradient(135deg, #2e1065, #1e1b4b);
+            border: 1px solid #4c1d95;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .setup-section p {
+            font-size: 0.88rem;
+            color: #d8b4fe;
+            max-width: 70%;
+        }
+
+        .btn {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary { background-color: var(--primary); color: #fff; }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+
+        .btn-secondary { background-color: var(--secondary); color: #fff; }
+        .btn-secondary:hover { background-color: var(--secondary-hover); }
+
+        .btn-accent { background-color: var(--accent); color: #fff; }
+        .btn-accent:hover { background-color: var(--accent-hover); }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+        .btn-outline:hover {
+            background-color: var(--border-color);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+        }
+
+        .tab-bar {
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--card-bg);
+            color: var(--primary);
+        }
+
+        .flow-container {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .flow-container.active {
+            display: flex;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .step-num {
+            display: inline-block;
+            background-color: rgba(249, 115, 22, 0.15);
+            color: var(--primary);
+            width: 24px;
+            height: 24px;
+            text-align: center;
+            line-height: 24px;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-header h3 {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .endpoint-badge {
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            background-color: #020617;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-field-full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        input, select, textarea {
+            background-color: #020617;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: var(--text-color);
+            font-family: var(--font-main);
+            font-size: 0.88rem;
+            transition: all 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        /* Response Panel */
+        .response-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .response-status {
+            font-family: var(--font-code);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .response-status.success { color: var(--secondary); }
+        .response-status.error { color: var(--danger); }
+
+        .json-viewer-container {
+            flex: 1;
+            position: relative;
+            background-color: #020617;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .json-viewer-header {
+            background-color: #0b0f19;
+            padding: 10px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .json-viewer-header span {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        #json-output {
+            flex: 1;
+            padding: 20px;
+            overflow: auto;
+            font-family: var(--font-code);
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            color: #34d399; /* Green hue for code */
+        }
+        
+        .copy-toast {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--secondary);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Try<span>My</span>Tutor Mobile API <span>Testbench</span></h1>
+        <div style="display: flex; gap: 15px; align-items: center;">
+                        <span class="badge">Development</span>
+            <span class="badge" style="color: var(--primary); border-color: rgba(249, 115, 22, 0.3)">PHP PDO Backed</span>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <!-- Left Panel: Form triggers -->
+        <div class="left-panel">
+            
+            <div class="setup-section">
+                <div>
+                    <h3>Development API Testbench</h3>
+                    <p>Use a local development database only. Database initialization is disabled in the public directory.</p>
+                </div>
+                <span class="badge">Local testing</span>
+            </div>
+
+            <div>
+                <h2 class="panel-title">Interactive API Flows</h2>
+                
+                <div class="tab-bar">
+                    <button class="tab-btn active" onclick="switchTab('parent')">Parent App Flow</button>
+                    <button class="tab-btn" onclick="switchTab('tutor')">Tutor App Flow</button>
+                    <button class="tab-btn" onclick="switchTab('admin')">Admin Console</button>
+                    <button class="tab-btn" onclick="switchTab('chat')">Chat Engine</button>
+                </div>
+
+                <!-- PARENT APP FLOW -->
+                <div id="parent-flow" class="flow-container active">
+                    
+                    <!-- Step 1: Auth -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">1</span>Parent OTP Authentication</h3>
+                            <span class="endpoint-badge">verify_otp</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Phone Number</label>
+                                <input type="text" id="parent-phone" value="+91 98123 45231">
+                            </div>
+                            <div class="form-field">
+                                <label>OTP received by SMS</label>
+                                <input type="text" id="parent-otp" inputmode="numeric" autocomplete="one-time-code" value="">
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-accent btn-sm" onclick="sendOtp('parent-phone')">Send OTP</button>
+                            <button class="btn btn-primary btn-sm" onclick="verifyOtp('parent-phone', 'parent-otp', 'parent')">Verify &amp; Sign In</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Search -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">2</span>Browse / Search Tutors</h3>
+                            <span class="endpoint-badge">search_tutors</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Search Query / Subject</label>
+                                <input type="text" id="search-subject" value="Maths">
+                            </div>
+                            <div class="form-field">
+                                <label>Max Hourly Rate (₹)</label>
+                                <input type="number" id="search-rate" value="500">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="searchTutors()">Find Tutors</button>
+                    </div>
+
+                    <!-- Step 3: Tutor Details -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">3</span>View Tutor Profile</h3>
+                            <span class="endpoint-badge">get_tutor</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field form-field-full">
+                                <label>Tutor ID</label>
+                                <select id="tutor-id-view">
+                                    <option value="101">101 - Rakesh Sharma (Maths, Kalkaji)</option>
+                                    <option value="102">102 - Priya Mehta (Maths, Lajpat Nagar)</option>
+                                    <option value="103">103 - Amit Kulkarni (Calculus, Dwarka)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="getTutorProfile()">Load Profile</button>
+                    </div>
+
+                    <!-- Step 4: Book Demo -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">4</span>Book Free Demo Slot</h3>
+                            <span class="endpoint-badge">book_demo</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Parent ID</label>
+                                <input type="number" id="book-parent-id" value="1">
+                            </div>
+                            <div class="form-field">
+                                <label>Tutor ID</label>
+                                <input type="number" id="book-tutor-id" value="101">
+                            </div>
+                            <div class="form-field">
+                                <label>Preferred Date</label>
+                                <input type="date" id="book-date">
+                            </div>
+                            <div class="form-field">
+                                <label>Preferred Time Slot</label>
+                                <input type="text" id="book-slot" value="5:00 pm">
+                            </div>
+                            <div class="form-field form-field-full">
+                                <label>Student Notes / Remarks</label>
+                                <input type="text" id="book-remarks" value="Weak in trigonometry, boards in March">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="bookDemo()">Book Demo</button>
+                    </div>
+
+                    <!-- Step 5: Post Requirement -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">5</span>Post Tutoring Requirement</h3>
+                            <span class="endpoint-badge">post_requirement</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Parent ID</label>
+                                <input type="number" id="post-parent-id" value="1">
+                            </div>
+                            <div class="form-field">
+                                <label>Subject &amp; Class</label>
+                                <input type="text" id="post-subject" value="Maths · Class 10 · CBSE">
+                            </div>
+                            <div class="form-field">
+                                <label>Preferred Schedule</label>
+                                <input type="text" id="post-timing" value="Mon / Wed / Fri · 5–6 pm · 1 hr">
+                            </div>
+                            <div class="form-field">
+                                <label>Hourly Budget Range</label>
+                                <input type="text" id="post-budget" value="₹350–500">
+                            </div>
+                            <div class="form-field form-field-full">
+                                <label>Notes for Tutors</label>
+                                <textarea id="post-remarks" rows="2">Board exam in March — weak in trigonometry</textarea>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="postRequirement()">Post Requirement</button>
+                    </div>
+
+                    <!-- Step 6: View Live Bids -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">6</span>View Live Auction Bids</h3>
+                            <span class="endpoint-badge">get_auction_bids</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field form-field-full">
+                                <label>Requirement ID</label>
+                                <input type="number" id="bid-req-id" value="1">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="getAuctionBids()">View Bids</button>
+                    </div>
+
+                    <!-- Step 7: Get my Tutors -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">7</span>My Tutors / Schedule Tracker</h3>
+                            <span class="endpoint-badge">get_my_tutors</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field form-field-full">
+                                <label>Parent ID</label>
+                                <input type="number" id="my-tutors-parent-id" value="1">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="getMyTutors()">Get My Tutors</button>
+                    </div>
+
+                    <!-- Step 8: Rate Completed Booking -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">8</span>Rate Booking (Done / Mark Attendance)</h3>
+                            <span class="endpoint-badge">rate_booking</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Booking ID</label>
+                                <input type="number" id="rate-booking-id" value="2">
+                            </div>
+                            <div class="form-field">
+                                <label>Status</label>
+                                <select id="rate-status">
+                                    <option value="completed">Completed (Tutor Came)</option>
+                                    <option value="absent">Absent (Tutor Did Not Come)</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Rating Stars (1-5)</label>
+                                <input type="number" id="rate-stars" value="5" min="1" max="5">
+                            </div>
+                            <div class="form-field">
+                                <label>Review Tags</label>
+                                <input type="text" id="rate-tags" value="On time, Explains well, Patient">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="rateBooking()">Submit Rating</button>
+                    </div>
+
+                </div>
+
+                <!-- TUTOR APP FLOW -->
+                <div id="tutor-flow" class="flow-container">
+                    
+                    <!-- Step 1: Auth -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">1</span>Tutor OTP Authentication</h3>
+                            <span class="endpoint-badge">verify_otp</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Tutor Phone Number</label>
+                                <input type="text" id="tutor-phone" value="+91 98990 12345">
+                            </div>
+                            <div class="form-field">
+                                <label>OTP received by SMS</label>
+                                <input type="text" id="tutor-otp" inputmode="numeric" autocomplete="one-time-code" value="">
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-accent btn-sm" onclick="sendOtp('tutor-phone')">Send OTP</button>
+                            <button class="btn btn-primary btn-sm" onclick="verifyOtp('tutor-phone', 'tutor-otp', 'tutor')">Verify &amp; Sign In</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Onboarding Checklist -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">2</span>Get Onboarding Checklist Status</h3>
+                            <span class="endpoint-badge">get_checklist</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field form-field-full">
+                                <label>Tutor ID</label>
+                                <input type="number" id="checklist-tutor-id" value="101">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="getChecklist()">Check Setup Progress</button>
+                    </div>
+
+                    <!-- Step 3: Setup Subjects -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">3</span>Update Subjects &amp; Classes</h3>
+                            <span class="endpoint-badge">update_subjects</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Tutor ID</label>
+                                <input type="number" id="subjects-tutor-id" value="101">
+                            </div>
+                            <div class="form-field">
+                                <label>Classes Taught</label>
+                                <input type="text" id="subjects-classes" value="Classes 8–12">
+                            </div>
+                            <div class="form-field form-field-full">
+                                <label>Subjects (CSV)</label>
+                                <input type="text" id="subjects-list" value="Maths, Physics">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="updateSubjects()">Save Subjects</button>
+                    </div>
+
+                    <!-- Step 4: Setup Availability -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">4</span>Set Availability &amp; Travel Radius</h3>
+                            <span class="endpoint-badge">update_availability</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Tutor ID</label>
+                                <input type="number" id="avail-tutor-id" value="101">
+                            </div>
+                            <div class="form-field">
+                                <label>Hourly Rate (₹)</label>
+                                <input type="text" id="avail-rate" value="450">
+                            </div>
+                            <div class="form-field">
+                                <label>Available Slots</label>
+                                <input type="text" id="avail-slots" value="Mon,Wed,Fri: 5pm">
+                            </div>
+                            <div class="form-field">
+                                <label>Travel Radius (km)</label>
+                                <input type="number" id="avail-radius" value="6">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="updateAvailability()">Save Availability</button>
+                    </div>
+
+                    <!-- Step 5: Matching Leads -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">5</span>Get Matching Leads (Live Auction)</h3>
+                            <span class="endpoint-badge">get_matching_leads</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field form-field-full">
+                                <label>Tutor ID</label>
+                                <input type="number" id="leads-tutor-id" value="101">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="getMatchingLeads()">Fetch Leads</button>
+                    </div>
+
+                    <!-- Step 6: Submit Bid -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">6</span>Bid / Apply for Lead</h3>
+                            <span class="endpoint-badge">submit_bid</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Requirement ID</label>
+                                <input type="number" id="bid-submit-req-id" value="1">
+                            </div>
+                            <div class="form-field">
+                                <label>Tutor ID</label>
+                                <input type="number" id="bid-submit-tutor-id" value="101">
+                            </div>
+                            <div class="form-field">
+                                <label>Hourly Bid Amount (₹)</label>
+                                <input type="number" id="bid-submit-amount" value="450">
+                            </div>
+                            <div class="form-field form-field-full">
+                                <label>Pitch / Proposal</label>
+                                <textarea id="bid-submit-pitch" rows="2">I can easily help with trigonometry. I am highly experienced in CBSE board exams.</textarea>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="submitBid()">Submit Bid</button>
+                    </div>
+
+                    <!-- Step 7: Agenda -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="step-num">7</span>Today's Tutor Agenda</h3>
+                            <span class="endpoint-badge">get_tutor_agenda</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field form-field-full">
+                                <label>Tutor ID</label>
+                                <input type="number" id="agenda-tutor-id" value="101">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="getTutorAgenda()">Load Agenda</button>
+                    </div>
+
+                </div>
+
+                <!-- ADMIN CONSOLE -->
+                <div id="admin-flow" class="flow-container">
+
+                    <div class="card">
+                        <h3>Admin OTP Sign In</h3>
+                        <div class="form-grid">
+                            <div class="form-field"><label>Admin phone</label><input id="admin-phone" type="tel"></div>
+                            <div class="form-field"><label>OTP received by SMS</label><input id="admin-otp" inputmode="numeric" autocomplete="one-time-code"></div>
+                        </div>
+                        <button class="btn btn-accent btn-sm" onclick="sendOtp('admin-phone')">Send OTP</button>
+                        <button class="btn btn-primary btn-sm" onclick="verifyOtp('admin-phone', 'admin-otp', 'admin')">Verify Admin</button>
+                    </div>
+                    
+                    <!-- Today's Ops -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Ops Dashboard Overview</h3>
+                            <span class="endpoint-badge">get_ops_overview</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="getOpsOverview()">Load Dashboard</button>
+                    </div>
+
+                    <!-- Resolve Action -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Resolve Action Item</h3>
+                            <span class="endpoint-badge">resolve_ops_action</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Tutor/Item ID</label>
+                                <input type="number" id="resolve-item-id" value="105">
+                            </div>
+                            <div class="form-field">
+                                <label>Action Type</label>
+                                <select id="resolve-type">
+                                    <option value="interview_overdue">Interview Overdue</option>
+                                </select>
+                            </div>
+                            <div class="form-field form-field-full">
+                                <label>Resolution</label>
+                                <select id="resolve-resolution">
+                                    <option value="pass">Pass (Approve &amp; Make Live)</option>
+                                    <option value="fail">Fail (Reject Applicant)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="resolveOpsAction()">Submit Resolution</button>
+                    </div>
+
+                    <!-- Tutor Approvals Queue -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Approvals SLA Queue</h3>
+                            <span class="endpoint-badge">get_pending_approvals</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="getPendingApprovals()">Load Queue</button>
+                    </div>
+
+                    <!-- Approve Tutor -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Approve Tutor (Make LIVE)</h3>
+                            <span class="endpoint-badge">approve_tutor</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field form-field-full">
+                                <label>Tutor ID</label>
+                                <input type="number" id="approve-tutor-id" value="106">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="approveTutor()">Approve Tutor</button>
+                    </div>
+
+                </div>
+
+                <!-- CHAT ENGINE -->
+                <div id="chat-flow" class="flow-container">
+                    
+                    <!-- Get Chat -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Get Chat History</h3>
+                            <span class="endpoint-badge">get_chat_history</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Parent ID</label>
+                                <input type="number" id="chat-parent-id" value="1" disabled>
+                            </div>
+                            <div class="form-field">
+                                <label>Tutor ID</label>
+                                <input type="number" id="chat-tutor-id" value="101">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="getChatHistory()">Load Conversation</button>
+                    </div>
+
+                    <!-- Send Msg -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Send Chat Message</h3>
+                            <span class="endpoint-badge">send_message</span>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label>Sender Type</label>
+                                <select id="msg-sender-type">
+                                    <option value="parent">Parent</option>
+                                    <option value="tutor">Tutor</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Sender ID</label>
+                                <input type="number" id="msg-sender-id" value="1" disabled>
+                            </div>
+                            <div class="form-field">
+                                <label>Receiver Type</label>
+                                <select id="msg-receiver-type">
+                                    <option value="tutor">Tutor</option>
+                                    <option value="parent">Parent</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label>Receiver ID</label>
+                                <input type="number" id="msg-receiver-id" value="101">
+                            </div>
+                            <div class="form-field form-field-full">
+                                <label>Message Text</label>
+                                <input type="text" id="msg-text" value="Can we schedule for Monday at 6 pm instead?">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="sendChatMessage()">Send Message</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Right Panel: Raw Response Viewer -->
+        <div class="right-panel">
+            <div class="panel-title">
+                API Response Output
+                <button class="btn btn-outline btn-sm" onclick="copyResponse()">📋 Copy JSON</button>
+            </div>
+            
+            <div class="response-meta">
+                <div>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">Request URL: </span>
+                    <span id="req-url-val" style="font-family: var(--font-code); font-size: 0.8rem; color: var(--primary);">N/A</span>
+                </div>
+                <div id="status-badge" class="response-status">No requests sent yet</div>
+            </div>
+
+            <div class="json-viewer-container">
+                <div class="json-viewer-header">
+                    <span>JSON Raw Data</span>
+                    <span style="font-size: 0.75rem;">Status: 200 OK</span>
+                </div>
+                <pre id="json-output">// Trigger any API step on the left to see database output here in real-time...</pre>
+                <div class="copy-toast" id="copy-toast">Copied to Clipboard!</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Set default date to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('book-date').value = tomorrow.toISOString().split('T')[0];
+
+        // Tab switcher
+        function switchTab(role) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.flow-container').forEach(flow => flow.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(role + '-flow').classList.add('active');
+        }
+
+        // Call the API backend
+        function callApi(endpoint, params, isPost = true) {
+            const urlValSpan = document.getElementById('req-url-val');
+            const outputPre = document.getElementById('json-output');
+            const statusBadge = document.getElementById('status-badge');
+
+            const sessionRole = sessionStorage.getItem('mobile_api_role');
+            const requiredRole = (endpoint.includes('/parent/') || endpoint.includes('/public/')) ? 'parent' : (endpoint.includes('/tutor/') ? 'tutor' : (endpoint.includes('/admin/') ? 'admin' : ''));
+            if (endpoint.endsWith('/auth/logout') && !sessionStorage.getItem('mobile_api_token')) {
+                sessionStorage.removeItem('mobile_api_role');
+                return Promise.resolve({success:true, message:'Logged out'});
+            }
+            if ((requiredRole && sessionRole !== requiredRole) || (endpoint.includes('/chat/') && !['parent','tutor'].includes(sessionRole))) {
+                const msg = 'Please sign in with the correct account before using this flow.';
+                outputPre.textContent = msg;
+                statusBadge.textContent = 'SIGN IN REQUIRED';
+                statusBadge.className = 'response-status error';
+                return Promise.resolve({success:false, error:msg});
+            }
+
+            // Format params
+            let url = endpoint;
+            let options = { headers: {} };
+            const token = sessionStorage.getItem('mobile_api_token');
+            const role = sessionStorage.getItem('mobile_api_role');
+            const bootstrapRoute = /\/auth\/(send-otp|login|admin-login)$/.test(endpoint);
+            if (!token && !bootstrapRoute) return Promise.resolve({success:false, error:'Sign in before calling this API'});
+            if (endpoint.includes('/parent/') && role !== 'parent') return Promise.resolve({success:false, error:'Sign in as a parent first'});
+            if (endpoint.includes('/tutor/') && role !== 'tutor') return Promise.resolve({success:false, error:'Sign in as a tutor first'});
+            if (endpoint.includes('/admin/') && role !== 'admin') return Promise.resolve({success:false, error:'Sign in as an admin first'});
+            if (endpoint.includes('/chat/') && !['parent','tutor'].includes(role)) return Promise.resolve({success:false, error:'Sign in as a parent or tutor first'});
+            if (token) options.headers.Authorization = `Bearer ${token}`;
+
+            if (isPost) {
+                options = {
+                    method: 'POST',
+                    headers: Object.assign(options.headers, { 'Content-Type': 'application/json' }),
+                    body: JSON.stringify(params)
+                };
+                urlValSpan.textContent = `POST ${endpoint}`;
+            } else {
+                const query = new URLSearchParams(params).toString();
+                url = query ? `${endpoint}?${query}` : endpoint;
+                urlValSpan.textContent = `GET ${url}`;
+            }
+
+            outputPre.textContent = "Loading database response...";
+            statusBadge.className = "response-status";
+            statusBadge.textContent = "LOADING...";
+
+            return fetch(url, options)
+                .then(res => {
+                    if (!res.ok) throw new Error(`HTTP Error ${res.status}`);
+                    return res.json();
+                })
+                .then(data => {
+                    if (data.token) {
+                        sessionStorage.setItem('mobile_api_token', data.token);
+                        sessionStorage.setItem('mobile_api_role', data.role || '');
+                    }
+                    if (data.dev_otp) alert('Development OTP: ' + data.dev_otp);
+                    outputPre.textContent = JSON.stringify(data, null, 4);
+                    statusBadge.textContent = data.success ? "SUCCESS" : "API ERROR";
+                    statusBadge.className = data.success ? "response-status success" : "response-status error";
+                })
+                .catch(err => {
+                    outputPre.textContent = `Error calling API:\n${err.message}`;
+                    statusBadge.textContent = "FETCH ERROR";
+                    statusBadge.className = "response-status error";
+                });
+        }
+
+        // Individual API Triggers
+        function sendOtp(phoneInputId) {
+            const phone = document.getElementById(phoneInputId).value;
+            const role = phoneInputId.startsWith('tutor') ? 'tutor' : 'parent';
+            callApi('api/v1/auth/send-otp', { phone: phone, role: role });
+        }
+
+        function verifyOtp(phoneInputId, otpInputId, role) {
+            const phone = document.getElementById(phoneInputId).value;
+            const otp = document.getElementById(otpInputId).value;
+            const adminLogin = role === 'admin';
+            return callApi(adminLogin ? 'api/v1/auth/admin-login' : 'api/v1/auth/login', { phone: phone, otp: otp, role: role }).then(data => {
+                if (data && data.success && data.token) {
+                    document.querySelectorAll('.flow-container input[id$="-id"], .flow-container select[id$="-id"]').forEach(el => { el.value = data.user.id; });
+                }
+                return data;
+            });
+        }
+
+        function logoutMobileApi() {
+            return callApi('api/v1/auth/logout', {}).then(data => {
+                sessionStorage.removeItem('mobile_api_token');
+                sessionStorage.removeItem('mobile_api_role');
+                return data;
+            });
+        }
+
+        function searchTutors() {
+            const subject = document.getElementById('search-subject').value;
+            const rate = document.getElementById('search-rate').value;
+            callApi('api/v1/public/search-tutors', { subject: subject, max_rate: rate }, false);
+        }
+
+        function getTutorProfile() {
+            const id = document.getElementById('tutor-id-view').value;
+            callApi('api/v1/public/tutor-profile', { tutor_id: id }, false);
+        }
+
+
+        function bookDemo() {
+            const tutor = document.getElementById('book-tutor-id').value;
+            const date = document.getElementById('book-date').value;
+            const slot = document.getElementById('book-slot').value;
+            const remarks = document.getElementById('book-remarks').value;
+
+            callApi('api/v1/parent/book-demo', {
+                tutor_id: tutor,
+                date: date,
+                slot: slot,
+                remarks: remarks
+            });
+        }
+
+        function postRequirement() {
+            const subject = document.getElementById('post-subject').value;
+            const timing = document.getElementById('post-timing').value;
+            const budget = document.getElementById('post-budget').value;
+            const remarks = document.getElementById('post-remarks').value;
+
+            callApi('api/v1/parent/post-requirement', {
+                subject_class: subject,
+                timing: timing,
+                budget: budget,
+                remarks: remarks
+            });
+        }
+
+        function getAuctionBids() {
+            const req = document.getElementById('bid-req-id').value;
+            callApi('api/v1/parent/auction-bids', { requirement_id: req }, false);
+        }
+
+        function getMyTutors() {
+            callApi('api/v1/parent/my-tutors', {}, false);
+        }
+
+        function rateBooking() {
+            const bId = document.getElementById('rate-booking-id').value;
+            const stars = document.getElementById('rate-stars').value;
+            const tags = document.getElementById('rate-tags').value;
+
+            callApi('api/v1/parent/rate-booking', {
+                booking_id: bId,
+                rating: stars,
+                tags: tags
+            });
+        }
+
+        function getChecklist() {
+            callApi('api/v1/tutor/checklist', {}, false);
+        }
+
+        function updateSubjects() {
+            const classes = document.getElementById('subjects-classes').value;
+            const list = document.getElementById('subjects-list').value;
+
+            callApi('api/v1/tutor/update-subjects', {
+                classes: classes,
+                subjects: list
+            });
+        }
+
+        function updateAvailability() {
+            const rate = document.getElementById('avail-rate').value;
+            const slots = document.getElementById('avail-slots').value;
+            const radius = document.getElementById('avail-radius').value;
+
+            callApi('api/v1/tutor/update-availability', {
+                hourly_rate: rate,
+                available_slots: slots,
+                radius_km: radius
+            });
+        }
+
+        function getMatchingLeads() {
+            callApi('api/v1/tutor/matching-leads', {}, false);
+        }
+
+        function submitBid() {
+            const req = document.getElementById('bid-submit-req-id').value;
+            const amount = document.getElementById('bid-submit-amount').value;
+            const pitch = document.getElementById('bid-submit-pitch').value;
+
+            callApi('api/v1/tutor/submit-bid', {
+                requirement_id: req,
+                bid_amount: amount,
+                pitch: pitch
+            });
+        }
+
+        function getTutorAgenda() {
+            callApi('api/v1/tutor/agenda', {}, false);
+        }
+
+        function getOpsOverview() {
+            callApi('api/v1/admin/ops-overview', {}, false);
+        }
+
+        function resolveOpsAction() {
+            const item = document.getElementById('resolve-item-id').value;
+            const type = document.getElementById('resolve-type').value;
+            const resolution = document.getElementById('resolve-resolution').value;
+
+            callApi('api/v1/admin/resolve-action', {
+                item_id: item,
+                type: type,
+                resolution: resolution
+            });
+        }
+
+        function getPendingApprovals() {
+            callApi('api/v1/admin/pending-approvals', {}, false);
+        }
+
+        function approveTutor() {
+            const tutor = document.getElementById('approve-tutor-id').value;
+            callApi('api/v1/admin/approve-tutor', { tutor_id: tutor });
+        }
+
+        function getChatHistory() {
+            const tutor = document.getElementById('chat-tutor-id').value;
+            callApi('api/v1/chat/history', { tutor_id: tutor }, false);
+        }
+
+        function sendChatMessage() {
+            const typeR = document.getElementById('msg-receiver-type').value;
+            const idR = document.getElementById('msg-receiver-id').value;
+            const text = document.getElementById('msg-text').value;
+
+            callApi('api/v1/chat/send', {
+                receiver_type: typeR,
+                receiver_id: idR,
+                message: text
+            });
+        }
+
+        function getCategories() {
+            callApi('api/v1/discovery/categories', {}, false);
+        }
+
+        function getLocations() {
+            const query = document.getElementById('location-query') ? document.getElementById('location-query').value : '';
+            callApi('api/v1/discovery/locations', { query: query }, false);
+        }
+
+        function rescheduleBooking() {
+            const bId = document.getElementById('resched-booking-id').value;
+            const newDate = document.getElementById('resched-date').value;
+            const newSlot = document.getElementById('resched-slot').value;
+            callApi('api/v1/parent/reschedule-booking', { booking_id: bId, new_date: newDate, new_slot: newSlot });
+        }
+
+        function cancelBooking() {
+            const bId = document.getElementById('cancel-booking-id').value;
+            callApi('api/v1/parent/cancel-booking', { booking_id: bId });
+        }
+
+        function updateParentProfile() {
+            const name = document.getElementById('profile-parent-name').value;
+            const loc = document.getElementById('profile-parent-loc').value;
+            const cPref = document.getElementById('profile-parent-class').value;
+            const bPref = document.getElementById('profile-parent-board').value;
+            const bgPref = document.getElementById('profile-parent-budget').value;
+
+            callApi('api/v1/parent/update-profile', {
+                name: name,
+                location: loc,
+                class_pref: cPref,
+                board_pref: bPref,
+                budget_pref: bgPref
+            });
+        }
+
+        function updateTutorProfile() {
+            const name = document.getElementById('profile-tutor-name').value;
+            const rate = document.getElementById('profile-tutor-rate').value;
+            const addr = document.getElementById('profile-tutor-address').value;
+            const about = document.getElementById('profile-tutor-about').value;
+
+            callApi('api/v1/tutor/update-profile', {
+                name: name,
+                hourly_rate: rate,
+                physical_address: addr,
+                about_tutor: about
+            });
+        }
+
+        function getConversations(type, idInput) {
+            callApi('api/v1/chat/conversations', {}, false);
+        }
+
+        // Copy utility
+        function copyResponse() {
+            const text = document.getElementById('json-output').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('copy-toast');
+                toast.style.opacity = 1;
+                setTimeout(() => toast.style.opacity = 0, 1800);
+            });
+        }
+    </script>
+</body>
+</html>

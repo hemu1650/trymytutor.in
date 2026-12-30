@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Set the base path (adjust if needed)
+RewriteBase /trymytutor.in/
+
+# Protect application and system files
+RewriteCond $1 ^(application|system|private|logs)
+RewriteRule ^(.*)$ index.php/access_denied/$1 [PT,L]
+
+# Allow static files like .html, .css, .js, etc. to be accessed directly
+RewriteCond $1 \.(html|css|js|jpg|jpeg|png|gif|ico|pdf|txt|xml|zip|tar|gz|mp4)$ [NC]
+RewriteRule ^(.*)$ - [L]
+
+# Allow other specific directories and files
+RewriteCond $1 ^(index\.php|robots\.txt|opensearch\.xml|favicon\.ico|assets|forums|css|test_images|js|image|avatar|blog|cimage|assets|uploads|address_proof|mobileapp|software)
+RewriteRule ^(.*)$ - [L]
+
+# Default rewrite to index.php
+RewriteRule ^(.*)$ index.php/$1 [PT,L]
+</IfModule>

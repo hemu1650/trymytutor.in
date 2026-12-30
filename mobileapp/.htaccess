@@ -1,0 +1,29 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Do not rewrite if real file or directory exists (e.g. index.html, setup_db.php)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route all api/v1/* and v1/* requests directly to api.php (works on both local and live)
+RewriteRule ^api/v1/(.*)$ api.php/v1/$1 [QSA,L]
+RewriteRule ^v1/(.*)$ api.php/v1/$1 [QSA,L]
+RewriteRule ^api/(.*)$ api.php/$1 [QSA,L]
+</IfModule>
+Options +FollowSymLinks
+
+# Deny development artifacts and direct PHP access, except the API router.
+<FilesMatch "(?i)^(setup_db\.php|index\.html|.*environment.*\.json|.*collection.*\.json|.*\.md|db\.php|security\.php|config\.local\.php|.*\.sh|\.git.*)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "(?i)^(?!api\.php$).+\.php$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Cache-Control "no-store"
+</IfModule>
